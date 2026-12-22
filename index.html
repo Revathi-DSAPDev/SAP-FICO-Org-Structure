@@ -83,6 +83,48 @@ footer{background:var(--ink);color:var(--sky);text-align:center;padding:16px;fon
 .qa button{width:100%;text-align:left;background:none;border:0;padding:14px 16px;font:600 17px 'Inter',Arial,sans-serif;cursor:pointer;color:var(--ink)}
 .qa div{display:none;padding:0 16px 14px;color:var(--body);font-size:17px}
 .qa.show div{display:block}
+.exchips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.btn.sm{padding:8px 14px;font-size:14px}
+.exchips .btn{color:var(--ink)}
+.exchips .btn.on{background:var(--ink);color:#fff}
+.exhead{display:grid;grid-template-columns:1fr 46px 1fr;font:700 14px 'Space Grotesk',Arial,sans-serif;letter-spacing:1.5px;color:var(--blue);margin-bottom:6px}
+.exr{display:grid;grid-template-columns:1fr 46px 1fr;align-items:stretch;margin:0;border-radius:20px;padding:4px;border:3px solid transparent;transition:.2s}
+.exr.hl{border-color:var(--orange);background:#FFF6E5}
+.exr.sep{margin-top:18px;border-top:2px dashed var(--sky);padding-top:14px;border-radius:0 0 20px 20px}
+.exr .ar{display:flex;align-items:center;justify-content:center;font:700 24px Arial,sans-serif;color:var(--orange)}
+.lv{border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;border:2px solid transparent}
+.lv b{font:700 16px 'Space Grotesk',Arial,sans-serif;letter-spacing:.5px}
+.lv span,.lv small{font-size:15px;line-height:1.4}
+.k-ink{background:#0E1A3A;color:#fff}.k-ink span{color:#C5CCE8}
+.k-blue{background:#3D5AFE;color:#fff}.k-blue span{color:#E6EAFF}
+.k-or{background:#FFE2B3;color:#0E1A3A}.k-or span{color:#4A3A10}
+.k-wh{background:#fff;color:#0E1A3A;border:2px dashed #3D5AFE}.k-wh span{color:#4A5578}
+.k-sh{background:#EEF1FF;color:#0E1A3A;border:2px solid #3D5AFE}.k-sh span{color:#4A5578}
+.lv.ex{background:#fff;color:#0E1A3A}
+.lv.ex span{color:#0E1A3A}
+.x-ink{border-color:#0E1A3A}.x-blue{border-color:#3D5AFE}.x-or{border-color:#FF9F1C}.x-wh{border-color:#3D5AFE;border-style:dashed}.x-sh{border-color:#3D5AFE}
+.lv.ex b{color:#0E1A3A}
+.mini{display:flex;gap:6px;margin-top:6px}
+.mini i{font-style:normal;background:#fff;color:#0E1A3A;font-weight:600;font-size:13px;padding:6px 8px;border-radius:8px;flex:1;text-align:center}
+.mini2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.mini2>div{background:#EEF1FF;border:2px solid #3D5AFE;border-radius:12px;padding:8px;font-size:14px;line-height:1.3;color:#0E1A3A}
+.mini2>div b{display:block;font:700 18px 'Space Grotesk',Arial,sans-serif;color:#3D5AFE;letter-spacing:0}
+.mini2 small{display:block;color:#4A5578;font-size:13px;margin-top:2px}
+.dn{text-align:center;color:var(--blue);font-size:18px;line-height:1;padding:3px 0}
+.flow{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin:10px 0}
+.fs{flex:1;min-width:140px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-size:15px;color:var(--ink)}
+.fs b{display:inline-block;background:var(--blue);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;font-size:14px;margin-right:6px}
+.fs small{display:block;color:var(--body);font-size:13px;margin-top:3px}
+.fa{display:flex;align-items:center;color:var(--orange);font:700 20px Arial,sans-serif}
+@media(max-width:760px){.exhead{display:none}.exr{grid-template-columns:1fr}.exr .ar{height:26px;transform:rotate(90deg)}.mini2{grid-template-columns:1fr}.fa{display:none}}
+.story{display:grid;gap:10px;margin-top:10px}
+.st{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);font-size:17px}
+.st>b:first-child{flex:0 0 auto;background:var(--blue);color:#fff;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;font-size:15px}
+.st span b{color:var(--blue)}
+.qa div p{margin:10px 0;color:var(--ink);font-size:17px}
+.qa div p.exm{background:#FFF6E5;border-left:5px solid var(--orange);padding:10px 14px;border-radius:8px}
+.qa .lb{display:block;font:700 12px 'Space Grotesk',Arial,sans-serif;letter-spacing:1.5px;color:var(--blue);margin-bottom:3px}
+.qa div p.exm .lb{color:#9A5B00}
 </style>
 </head>
 <body>
@@ -228,7 +270,47 @@ footer{background:var(--ink);color:var(--sky);text-align:center;padding:16px;fon
 <tr><td>Sales Organisation, Distribution Channel</td><td>SD consultant</td><td>One company code can have many sales organisations; each sales organisation belongs to one company code</td></tr>
 <tr><td>Plant, Purchasing Organisation</td><td>MM consultant</td><td>Plants: many to many with company codes</td></tr></table>
 <div class="key"><b>Remember:</b> if the structure is wrong, every report built on it is wrong. Changing it after go-live is painful, so confirm it with the client first.</div>
-<div class="nav2"><a class="btn lt" href="#t6">Back</a><a class="btn alt" href="#spro">Next: SPRO paths</a></div>
+<div class="nav2"><a class="btn lt" href="#t6">Back</a><a class="btn alt" href="#example">Next: Real example</a></div>
+</section>
+
+
+<section class="pg" id="example">
+<div class="eyebrow">REAL EXAMPLE</div><h2>The structure, and Sundar Group on the same levels</h2>
+<p class="sub">Left side is the structure that every company follows. Right side is one company, <b>Sundar Group</b>, drawn on the same levels. Tap a level name to highlight it.</p>
+<div class="exchips" id="exchips">
+<button class="btn sm lt" data-lv="1">1 Client</button><button class="btn sm lt" data-lv="2">2 Company</button><button class="btn sm lt" data-lv="3">3 Company codes</button><button class="btn sm lt" data-lv="4">4 Reporting units</button><button class="btn sm lt" data-lv="5">5 Settings</button><button class="btn sm lt" data-lv="6">6 Shared</button>
+</div>
+<div class="exhead"><div>THE STRUCTURE (any company)</div><div></div><div>EXAMPLE: SUNDAR GROUP</div></div>
+
+<div class="exr" data-lv="1"><div class="lv k-ink"><b>CLIENT</b><span>The whole SAP system of one customer. Top of everything.</span></div><div class="ar">→</div><div class="lv ex x-ink"><b>Client 400</b><span>Sundar Group's one SAP system. All 3 businesses log in here.</span></div></div>
+<div class="dn">▼</div>
+
+<div class="exr" data-lv="2"><div class="lv k-blue"><b>COMPANY</b><span>Group level. Joins many company codes for one consolidated report.</span></div><div class="ar">→</div><div class="lv ex x-blue"><b>Company SG01 · Sundar Group</b><span>Owns Motors, Steel and Retail. Group report comes from here.</span></div></div>
+<div class="dn">▼</div>
+
+<div class="exr" data-lv="3"><div class="lv k-blue"><b>COMPANY CODES</b><span>Each one is a legal entity with its own balance sheet, GST and tax returns.</span><div class="mini"><i>Code A</i><i>Code B</i><i>Code C</i></div></div><div class="ar">→</div><div class="lv ex x-blue"><b>3 company codes</b><div class="mini2"><div><b>1000</b>Sundar Motors India Pvt Ltd<small>Chennai</small></div><div><b>2000</b>Sundar Steel India Pvt Ltd<small>Hosur</small></div><div><b>3000</b>Sundar Retail India Pvt Ltd<small>Coimbatore</small></div></div></div></div>
+<div class="dn">▼</div>
+
+<div class="exr" data-lv="4"><div class="lv k-or"><b>BUSINESS AREA · PROFIT CENTRE · SEGMENT</b><span>Management view. Used to see profit split inside the business. Not a legal entity.</span></div><div class="ar">→</div><div class="lv ex x-or"><b>Profit centres and segments</b><span>1000: Chennai Plant<br>2000: Hosur Plant<br>3000: Retail Shops, Wholesale, Online</span></div></div>
+
+<div class="exr sep" data-lv="5"><div class="lv k-wh"><b>SETTINGS PER COMPANY CODE</b><span>Fiscal year variant, posting period variant, credit control area, currency.</span></div><div class="ar">→</div><div class="lv ex x-wh"><b>Same rules for all 3 codes</b><span>Fiscal year V3 (April to March)<br>Credit control area SG01<br>Currency INR<br>Posting periods open for the current month only</span></div></div>
+
+<div class="exr" data-lv="6"><div class="lv k-sh"><b>SHARED (CO AREA)</b><span>Chart of accounts and controlling area. Shared by many company codes.</span></div><div class="ar">→</div><div class="lv ex x-sh"><b>One chart, one controlling area</b><span>Chart of accounts SGCA<br>Controlling area SG00<br>Codes 1000, 2000 and 3000 share both, so they use the same fiscal year variant too.</span></div></div>
+
+<div class="out" id="exout">Tap a level name above to see what it means for Sundar Group.</div>
+
+<h3 style="margin-top:26px">Follow one invoice through the structure</h3>
+<p class="sub">Sundar Steel sells steel worth ₹5,00,000 to a customer. Watch where the entry lands.</p>
+<div class="flow">
+<div class="fs"><b>1</b>Invoice posted<small>₹5,00,000 sale</small></div><div class="fa">→</div>
+<div class="fs"><b>2</b>Company code 2000<small>Sundar Steel India's own books</small></div><div class="fa">→</div>
+<div class="fs"><b>3</b>Profit centre<small>Hosur Plant</small></div><div class="fa">→</div>
+<div class="fs"><b>4</b>Controlling area SG00<small>cost and profit reports</small></div><div class="fa">→</div>
+<div class="fs"><b>5</b>Company SG01<small>Sundar Group consolidated report</small></div>
+</div>
+<div class="key"><b>Remember:</b> one entry is posted once, in one company code. Every other level just reads it for a different report. The legal books, the plant view and the group view all come from that single posting.</div>
+<div class="card ask"><b>Ask:</b> "Why does Sundar Steel have its own company code and not just a profit centre under one big code?"<br><button class="btn sm lt" data-reveal>Show answer</button><div class="a">Because Sundar Steel is a separate legal company. It must file its own GST and tax returns and publish its own balance sheet. A profit centre is only a management view, it cannot do that.</div></div>
+<div class="nav2"><a class="btn lt" href="#map">Back</a><a class="btn alt" href="#spro">Next: SPRO paths</a></div>
 </section>
 
 
@@ -261,14 +343,31 @@ footer{background:var(--ink);color:var(--sky);text-align:center;padding:16px;fon
 <div class="key"><b>Remember:</b> Menu names change a little between ECC (shows "Financial Accounting (New)") and S/4HANA. If you cannot find a step, use Find (Ctrl+F) in the IMG with the T-code name. Profit centres are not defined in SPRO: use master data <b>KE51</b> (create) and <b>KE52</b> (change).</div>
 <h3>Order to follow when setting up a new company code</h3>
 <ol style="padding-left:22px;margin:8px 0 14px"><li>Define Company (OX15)</li><li>Copy the company code (OX02), then assign it to the company (OX16)</li><li>Global parameters: chart of accounts, fiscal year variant (OBY6, OB62, OB37)</li><li>Posting period variant and open periods (OBBO, OBBP, OB52)</li><li>Credit control area and its assignment (OB45, OB38)</li><li>Controlling area assignment, if CO is used (OKKP, OX19)</li></ol>
-<div class="nav2"><a class="btn lt" href="#map">Back</a><a class="btn alt" href="#interview">Next: Interview questions</a></div>
+<div class="nav2"><a class="btn lt" href="#example">Back</a><a class="btn alt" href="#doubts">Next: Student doubts</a></div>
+</section>
+
+<section class="pg" id="doubts">
+<div class="eyebrow">FOR BEGINNERS</div><h2>Questions a new student will ask</h2>
+<p class="sub">Zero SAP knowledge is fine. These are the doubts students really have, with a simple answer, a real-life example and the SAP link. Click a question to open it.</p>
+<div class="card"><h3>One-minute story: Murugan Tea Stall becomes a chain</h3>
+<div class="story">
+<div class="st"><b>1</b><span>Murugan starts one tea stall in Chennai. One owner, one bank account, one set of books. This is like <b>one company code</b>.</span></div>
+<div class="st"><b>2</b><span>It does well, so he registers a separate firm in Madurai with its own GST and tax. That is a <b>second company code</b>, because it is a separate legal business.</span></div>
+<div class="st"><b>3</b><span>Both firms belong to "Murugan Tea Group". That group is the <b>company</b>, used for one combined report.</span></div>
+<div class="st"><b>4</b><span>In Chennai he wants to know whether the tea counter or the snacks counter earns more. These are <b>profit centres or segments</b>. They are not separate firms.</span></div>
+<div class="st"><b>5</b><span>All of this runs on one SAP system, which is the <b>client</b>. April to March is the <b>fiscal year</b>. The common list of accounts is the <b>chart of accounts</b>.</span></div>
+</div></div>
+<div style="margin:14px 0"><button class="btn sm lt" id="qopen">Open all</button><button class="btn sm lt" id="qclose">Close all</button></div>
+<div class="qa"><button>Q1. I have zero SAP knowledge. What is this whole "organizational structure" thing in simple words?</button><div><p><span class="lb">ANSWER</span>It is the family tree of a business inside SAP. Before SAP can record a single rupee, it must know: which company, which branch, which team. Every sale, salary and bill is then stored against that tree.</p><p class="exm"><span class="lb">REAL-LIFE EXAMPLE</span>A wedding hall booking. Before the caterer cooks, he must know: which hall, which date, which family. Without that, nobody knows whose bill is whose.</p><p><span class="lb">IN SAP</span>Client, company, company code, business area, and so on. These are the boxes of the tree.</p></div></div><div class="qa"><button>Q2. What is a legal entity? Everyone keeps saying it.</button><div><p><span class="lb">ANSWER</span>A legal entity is a business that the law treats like a person. It can sign contracts, own property, pay tax and be sued.</p><p class="exm"><span class="lb">REAL-LIFE EXAMPLE</span>You have an Aadhaar and a PAN, so you can open a bank account and file your own tax return. A registered company has its own PAN and GST in the same way. A shop counter inside it does not.</p><p><span class="lb">IN SAP</span>Each legal entity becomes one <b>company code</b> in SAP.</p></div></div><div class="qa"><button>Q3. Company and company code sound the same. What is the difference?</button><div><p><span class="lb">ANSWER</span>The company is the family. The company code is each person in the family who files a separate tax return.</p><p class="exm"><span class="lb">REAL-LIFE EXAMPLE</span>A joint family has a head and 3 earning members. Each member has a PAN and files an ITR. The family together is the group. Sundar Group is the company. Sundar Motors, Sundar Steel and Sundar Retail are the three company codes.</p><p><span class="lb">IN SAP</span>The company is used to add up the codes for a group report. The company code is where real accounting happens.</p></div></div><div class="qa"><button>Q4. What is a client then? Is it the same as a customer?</button><div><p><span class="lb">ANSWER</span>No. In SAP, client is NOT customer. A client is one complete, separate SAP world with its own logins and its own data.</p><p class="exm"><span class="lb">REAL-LIFE EXAMPLE</span>An apartment complex with its own gate and security. Inside, each flat (company code) has its own electricity meter. A different apartment complex next door is a different client.</p><p><span class="lb">IN SAP</span>Clients are just 3-digit numbers such as 100, 400 or 800. Your training system may use a different one.</p></div></div><div class="qa"><button>Q5. Why can't the company keep one big account for everything? That sounds simpler.</button><div><p><span class="lb">ANSWER</span>Because the law asks each legal company for its own books, and managers want to see each plant's profit separately. One big pot hides both.</p><p class="exm"><span class="lb">REAL-LIFE EXAMPLE</span>A family WhatsApp group where everyone sends money to one person for years. After a year nobody knows who gave what. Separate envelopes are boring, but fair.</p><p><span class="lb">IN SAP</span>SAP gives one balance sheet per company code, and a management view on top of it.</p></div></div><div class="qa"><button>Q6. What is a business area, profit centre and segment? Are they legal?</button><div><p><span class="lb">ANSWER</span>No, they are not legal. They only help managers see where profit comes from inside the business.</p><p class="exm"><span class="lb">REAL-LIFE EXAMPLE</span>A school has Class 10-A, 10-B and 10-C. The board exam result belongs to the school, not to a section. But the principal still checks which section did better.</p><p><span class="lb">IN SAP</span>Hosur Plant is a profit centre inside Sundar Steel. Retail Shops, Wholesale and Online are segments of Sundar Retail.</p></div></div><div class="qa"><button>Q7. Why does the financial year in India start in April? Can SAP handle that?</button><div><p><span class="lb">ANSWER</span>India's government financial year runs April to March, so most Indian companies follow it. Some countries use January to December. SAP stores this rule as a fiscal year variant, V3 for April-March and K4 for calendar year.</p><p class="exm"><span class="lb">REAL-LIFE EXAMPLE</span>Think of IPL season versus a calendar year. IPL starts in March-April and ends in May, not on 1 January. Companies likewise choose when their "season" starts.</p><p><span class="lb">IN SAP</span>Set in transaction OB29. It cannot be changed casually later.</p></div></div><div class="qa"><button>Q8. What does "closing a posting period" mean? Why would anyone block posting?</button><div><p><span class="lb">ANSWER</span>Once a month is finished and reported, nobody should add new entries into it. Otherwise last month's profit changes after the manager has already seen it.</p><p class="exm"><span class="lb">REAL-LIFE EXAMPLE</span>Exam answer sheets. After the bell rings and sheets are collected, no one can write another line. Closing a period is the bell.</p><p><span class="lb">IN SAP</span>Transaction OB52 opens and closes periods. If October is closed and you post an invoice dated 20 Oct, SAP gives an error.</p></div></div><div class="qa"><button>Q9. What is a credit control area? It sounds like a bank thing.</button><div><p><span class="lb">ANSWER</span>It decides how much a customer can buy on credit, in total, across the company. Think of it as the credit limit.</p><p class="exm"><span class="lb">REAL-LIFE EXAMPLE</span>The "udhaar" notebook in the neighbourhood provision store. The shopkeeper writes: "Ravi, limit ₹5,000." At ₹5,000 he says "first pay the old balance, then take more". The notebook is the credit control area.</p><p><span class="lb">IN SAP</span>In the credit control demo on topic 4, an order that crossed the customer's limit was blocked.</p></div></div><div class="qa"><button>Q10. What is a chart of accounts and why must all branches use the same one?</button><div><p><span class="lb">ANSWER</span>It is the list of all account names and numbers a company uses, such as Sales, Rent, Salary and Bank.</p><p class="exm"><span class="lb">REAL-LIFE EXAMPLE</span>A restaurant chain uses one common menu card in every branch. If Chennai calls it "Filter Coffee" and Madurai calls it "Kaapi", head office cannot add up coffee sales. Same names mean the totals work.</p><p><span class="lb">IN SAP</span>Sundar's three company codes share one chart of accounts, so the group can add everything together.</p></div></div><div class="qa"><button>Q11. What is a controlling area? I thought only FI matters.</button><div><p><span class="lb">ANSWER</span>FI is the legal accounts. CO (controlling) is the manager's cost and profit view. The controlling area is the "box" in which that internal view is run.</p><p class="exm"><span class="lb">REAL-LIFE EXAMPLE</span>FI is the bank statement that you must show to the tax office. CO is your own home budget notebook, where you track what each person spent. Both come from the same money.</p><p><span class="lb">IN SAP</span>Companies sharing one controlling area need the same chart of accounts and the same fiscal year variant. If one used April-March and another used January-December, the budget would not line up.</p></div></div><div class="qa"><button>Q12. I posted an entry in the wrong company code. What happens now?</button><div><p><span class="lb">ANSWER</span>SAP does not delete it. You reverse it with a reversing entry and post a correct one. The audit trail stays.</p><p class="exm"><span class="lb">REAL-LIFE EXAMPLE</span>You paid your friend's phone bill by mistake with UPI. The bank does not erase the transaction. It shows up and you ask for a refund, and both lines stay in the statement.</p><p><span class="lb">IN SAP</span>Reversal of a document is done in transaction FB08. This is why choosing the right company code matters before posting.</p></div></div><div class="qa"><button>Q13. Can we change the structure after the company goes live?</button><div><p><span class="lb">ANSWER</span>Technically sometimes, but it is painful, risky and expensive. That is why the structure is decided first and decided carefully.</p><p class="exm"><span class="lb">REAL-LIFE EXAMPLE</span>The foundation of a house. If you want one more floor after the roof is done, you may break walls. Better to decide the number of floors before the first brick.</p><p><span class="lb">IN SAP</span>A good consultant asks the client many questions in the first meeting for exactly this reason.</p></div></div><div class="qa"><button>Q14. Who decides the structure? Me as a consultant?</button><div><p><span class="lb">ANSWER</span>The client's finance head and management decide, and the consultant advises and then configures it in SAP.</p><p class="exm"><span class="lb">REAL-LIFE EXAMPLE</span>An architect draws the house plan, but the family tells him how many bedrooms they want. He cannot decide that for them.</p><p><span class="lb">IN SAP</span>In an interview, say: "I gather the legal entities, reporting needs and fiscal year from the client, then configure the structure."</p></div></div><div class="qa"><button>Q15. Do I need to memorise all these T-codes?</button><div><p><span class="lb">ANSWER</span>No. Remember the few that you use daily, and search the rest in SPRO. Understanding the idea matters more than the code.</p><p class="exm"><span class="lb">REAL-LIFE EXAMPLE</span>You remember the phone numbers of your family and not the whole directory. The rest you search when you need.</p><p><span class="lb">IN SAP</span>Start with five: OX15 (company), OX02 (company code), OB29 (fiscal year variant), OB52 (posting periods), OKKP (controlling area).</p></div></div>
+<div class="key"><b>Teacher tip:</b> ask the student first: "What would you do in your own shop?" Their own answer will match the SAP idea in most cases. Then show the SAP name for it.</div>
+<div class="nav2"><a class="btn lt" href="#spro">Back</a><a class="btn alt" href="#interview">Next: Interview questions</a></div>
 </section>
 
 <section class="pg" id="interview">
 <div class="eyebrow">JOB READY</div><h2>Interview questions on this topic</h2>
 <p class="sub">Click a question, answer it aloud first, then read the answer.</p>
 <div id="qalist"></div>
-<div class="nav2"><a class="btn lt" href="#spro">Back</a><a class="btn alt" href="#quiz">Next: Quiz</a></div>
+<div class="nav2"><a class="btn lt" href="#doubts">Back</a><a class="btn alt" href="#quiz">Next: Quiz</a></div>
 </section>
 
 <section class="pg" id="quiz">
@@ -292,7 +391,7 @@ footer{background:var(--ink);color:var(--sky);text-align:center;padding:16px;fon
 var T=[["t1","Company","Group level. Used to consolidate many company codes."],["t2","Company Code","Legal entity with its own balance sheet."],["t3","Business Area / Segment","Reporting units inside a company code."],["t4","Credit Control Area","Customer credit limit control."],["t5","Fiscal Year Variant","Jan–Dec or Apr–Mar."],["t6","Posting Period Variant","Which months are open for posting."]];
 var $=function(i){return document.getElementById(i)};
 var links=$("links"),tc=$("topiccards");
-links.innerHTML='<a href="#home" data-p="home">Home</a>'+T.map(function(t,i){return '<a href="#'+t[0]+'" data-p="'+t[0]+'">'+(i+1)+'</a>'}).join("")+'<a href="#map" data-p="map">Map</a><a href="#spro" data-p="spro">SPRO</a><a href="#interview" data-p="interview">Q&amp;A</a><a href="#quiz" data-p="quiz">Quiz</a>';
+links.innerHTML='<a href="#home" data-p="home">Home</a>'+T.map(function(t,i){return '<a href="#'+t[0]+'" data-p="'+t[0]+'">'+(i+1)+'</a>'}).join("")+'<a href="#map" data-p="map">Map</a><a href="#example" data-p="example">Example</a><a href="#spro" data-p="spro">SPRO</a><a href="#doubts" data-p="doubts">Doubts</a><a href="#interview" data-p="interview">Q&amp;A</a><a href="#quiz" data-p="quiz">Quiz</a>';
 tc.innerHTML=T.map(function(t,i){return '<button class="tcard" onclick="location.hash=\''+t[0]+'\'"><span class="no">TOPIC '+(i+1)+'</span><h3>'+t[1]+'</h3><span>'+t[2]+'</span><span class="go">Open →</span></button>'}).join("");
 function route(){var h=(location.hash||"#home").slice(1);if(!$(h))h="home";
 document.querySelectorAll(".pg").forEach(function(s){s.classList.toggle("show",s.id===h)});
@@ -438,5 +537,15 @@ $("qn").onclick=function(){qi++;drawQ()}}})}
 drawQ();
 })();
 </script>
-</body>
+<script>
+(function(){var M={1:"Client 400 is the whole SAP system of Sundar Group. Nothing above it. A client holds all company codes.",2:"Company SG01 groups the three company codes. Its job is consolidation: one report for the whole group.",3:"Each company code is a separate legal company. 1000, 2000 and 3000 each have their own balance sheet, GST number and tax returns.",4:"Profit centres and segments are only for management reports. Hosur Plant profit sits inside company code 2000. Retail splits into 3 segments.",5:"These are assigned to each company code. All three use fiscal year V3 (April to March), INR, and one credit control area.",6:"All three company codes share chart of accounts SGCA and controlling area SG00. That is why they must also share the same fiscal year variant."};
+var chips=document.querySelectorAll("#exchips [data-lv]"),rows=document.querySelectorAll("#example .exr");
+chips.forEach(function(c){c.onclick=function(){var v=c.dataset.lv,was=c.classList.contains("on");
+chips.forEach(function(x){x.classList.remove("on")});rows.forEach(function(r){r.classList.remove("hl")});
+if(was){document.getElementById("exout").textContent="Tap a level name above to see what it means for Sundar Group.";return}
+c.classList.add("on");var r=document.querySelector('#example .exr[data-lv="'+v+'"]');r.classList.add("hl");r.scrollIntoView({behavior:"smooth",block:"center"});
+document.getElementById("exout").innerHTML="<b>Level "+v+":</b> "+M[v]}});
+})();
+</script>
+<script>document.getElementById("qopen").onclick=function(){document.querySelectorAll("#doubts .qa").forEach(function(q){q.classList.add("show")})};document.getElementById("qclose").onclick=function(){document.querySelectorAll("#doubts .qa").forEach(function(q){q.classList.remove("show")})};</script></body>
 </html>
